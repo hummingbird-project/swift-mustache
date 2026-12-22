@@ -102,7 +102,7 @@ extension MustacheTemplate {
     }
 
     /// parse mustache text to generate a list of tokens
-    static func parse(_ string: String) throws -> MustacheTemplate {
+    package static func parse(_ string: String) throws -> MustacheTemplate {
         var parser = Parser(string)
         do {
             return try self.parse(&parser, state: .init())
@@ -363,14 +363,22 @@ extension MustacheTemplate {
 
     /// read until we hit either the start delimiter of a tag or a newline
     static func readUntilDelimiterOrNewline(_ parser: inout Parser, state: ParserState) throws -> String {
-        var untilSet: Set<Character> = ["\n", "\r\n"]
         guard let delimiterFirstChar = state.startDelimiter.first else { return "" }
         var totalText = ""
-        untilSet.insert(delimiterFirstChar)
 
         while !parser.reachedEnd() {
             // read until we hit either a newline or "{"
-            let text = try parser.read(until: untilSet, throwOnOverflow: false)
+            let text = try parser.read(
+                until: {
+                    switch $0 {
+                    case "\n", "\r\n", delimiterFirstChar:
+                        true
+                    default:
+                        false
+                    }
+                },
+                throwOnOverflow: false
+            )
             totalText += text
             // if new line append all text read plus newline
             if parser.current().isNewline {
@@ -394,7 +402,7 @@ extension MustacheTemplate {
         guard try parser.read(string: state.endDelimiter) else { throw Error.unfinishedName }
 
         // does the name include brackets. If so this is a transform call
-        var nameParser = Parser(String(text))
+        var nameParser = Parser(text)
         let string = nameParser.read(while: self.sectionNameCharsWithoutBrackets)
         if nameParser.reachedEnd() {
             return (text, [])
