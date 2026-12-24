@@ -15,7 +15,7 @@ extension String {
         "'": "&#39;",
     ]
     /// HTML escape string. Replace '<', '>' and '&' with HTML escaped versions
-    func htmlEscape() -> String {
+    package func htmlEscape() -> String {
         var newString = ""
         newString.reserveCapacity(count)
         // currently doing this by going through each character could speed
