@@ -53,4 +53,20 @@ let benchmarks: @Sendable () -> Void = {
             try blackHole(MustacheTemplate.parse(input))
         }
     }
+
+    Benchmark("Render", configuration: .init(scalingFactor: .kilo)) { benchmark in
+        let input = """
+            {{test}}{{#this}}out{{/this}}
+            {{{unescaped}}}
+            """
+        let template = try MustacheTemplate.parse(input)
+        let context: [String: Any] = [
+            "test": ["this": "works"],
+            "unescaped": "Text without escaping",
+        ]
+        benchmark.startMeasurement()
+        for _ in benchmark.scaledIterations {
+            blackHole(template.render(context))
+        }
+    }
 }
