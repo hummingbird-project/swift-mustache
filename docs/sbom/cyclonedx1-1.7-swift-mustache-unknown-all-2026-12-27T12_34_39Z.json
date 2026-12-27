@@ -1,0 +1,121 @@
+{
+  "$schema" : "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat" : "CycloneDX",
+  "components" : [
+    {
+      "bom-ref" : "swift-mustache",
+      "externalReferences" : [
+
+      ],
+      "name" : "swift-mustache",
+      "pedigree" : {
+
+      },
+      "properties" : [
+        {
+          "name" : "swift-entity",
+          "value" : "swift-package"
+        }
+      ],
+      "purl" : "pkg:swift/swift-mustache",
+      "scope" : "required",
+      "type" : "library",
+      "version" : "unknown"
+    },
+    {
+      "bom-ref" : "swift-mustache:Mustache",
+      "externalReferences" : [
+
+      ],
+      "name" : "Mustache",
+      "pedigree" : {
+
+      },
+      "properties" : [
+        {
+          "name" : "swift-entity",
+          "value" : "swift-product"
+        }
+      ],
+      "purl" : "pkg:swift/swift-mustache/swift-mustache:Mustache",
+      "scope" : "required",
+      "type" : "library",
+      "version" : "unknown"
+    },
+    {
+      "bom-ref" : "swift-mustache:MustacheTests",
+      "externalReferences" : [
+
+      ],
+      "name" : "MustacheTests",
+      "pedigree" : {
+
+      },
+      "properties" : [
+        {
+          "name" : "swift-entity",
+          "value" : "swift-product"
+        }
+      ],
+      "purl" : "pkg:swift/swift-mustache/swift-mustache:MustacheTests",
+      "scope" : "excluded",
+      "type" : "library",
+      "version" : "unknown"
+    }
+  ],
+  "dependencies" : [
+    {
+      "dependsOn" : [
+        "swift-mustache:Mustache",
+        "swift-mustache:MustacheTests"
+      ],
+      "ref" : "swift-mustache"
+    }
+  ],
+  "metadata" : {
+    "component" : {
+      "bom-ref" : "swift-mustache",
+      "externalReferences" : [
+
+      ],
+      "name" : "swift-mustache",
+      "pedigree" : {
+
+      },
+      "properties" : [
+        {
+          "name" : "swift-entity",
+          "value" : "swift-package"
+        }
+      ],
+      "purl" : "pkg:swift/swift-mustache",
+      "scope" : "required",
+      "type" : "library",
+      "version" : "unknown"
+    },
+    "timestamp" : "2026-12-27T12:34:39Z",
+    "tools" : {
+      "components" : [
+        {
+          "bom-ref" : "urn:uuid:38603e2b-d419-42c2-ba8a-55a3cd0ccae3",
+          "licenses" : [
+            {
+              "license" : {
+                "id" : "Apache-2.0",
+                "url" : "http://swift.org/LICENSE.txt"
+              }
+            }
+          ],
+          "name" : "swift-package-manager",
+          "purl" : "pkg:swift/github.com/swiftlang/swift-package-manager@6.4.4",
+          "scope" : "excluded",
+          "type" : "application",
+          "version" : "6.4.4"
+        }
+      ]
+    }
+  },
+  "serialNumber" : "urn:uuid:b77efa00-6c05-4e17-b18c-b4531ea96840",
+  "specVersion" : "1.7",
+  "version" : 1
+}

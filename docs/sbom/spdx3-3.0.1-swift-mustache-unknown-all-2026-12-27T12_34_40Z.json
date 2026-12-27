@@ -1,0 +1,131 @@
+{
+  "@context" : "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+  "@graph" : [
+    {
+      "creationInfo" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51:creationInfo",
+      "from" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51",
+      "relationshipType" : "hasDeclaredLicense",
+      "spdxId" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51-hasDeclaredLicense-urn:spdx:Apache-2.0",
+      "to" : [
+        "urn:spdx:Apache-2.0"
+      ],
+      "type" : "Relationship"
+    },
+    {
+      "creationInfo" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51:creationInfo",
+      "simplelicensing_licenseExpression" : "Apache-2.0",
+      "spdxId" : "urn:spdx:Apache-2.0",
+      "type" : "simplelicensing_LicenseExpression"
+    },
+    {
+      "@id" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51:creationInfo",
+      "created" : "2026-12-27T12:34:40Z",
+      "createdBy" : [
+        "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51"
+      ],
+      "specVersion" : "6.4.4",
+      "type" : "CreationInfo"
+    },
+    {
+      "creationInfo" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51:creationInfo",
+      "name" : "swift-package-manager",
+      "spdxId" : "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51",
+      "type" : "Agent"
+    },
+    {
+      "@id" : "_:creationInfo",
+      "created" : "2026-12-27T12:34:40Z",
+      "createdBy" : [
+        "urn:uuid:3e132b58-2528-49c9-9e51-a1dca6130e51"
+      ],
+      "specVersion" : "3.0.1",
+      "type" : "CreationInfo"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "profileConformance" : [
+        "core",
+        "software"
+      ],
+      "rootElement" : [
+        "urn:spdx:swift-mustache"
+      ],
+      "spdxId" : "urn:uuid:3b9acdc4-9cba-4ba6-a93d-5df817aac8bb",
+      "type" : "software_Sbom"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "from" : "urn:uuid:3b9acdc4-9cba-4ba6-a93d-5df817aac8bb",
+      "relationshipType" : "describes",
+      "spdxId" : "urn:uuid:3b9acdc4-9cba-4ba6-a93d-5df817aac8bb-describes-urn:spdx:swift-mustache",
+      "to" : [
+        "urn:spdx:swift-mustache"
+      ],
+      "type" : "Relationship"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "profileConformance" : [
+        "core",
+        "software"
+      ],
+      "rootElement" : [
+        "urn:uuid:3b9acdc4-9cba-4ba6-a93d-5df817aac8bb"
+      ],
+      "spdxId" : "urn:uuid:2e6ec29f-8c48-4b11-86b2-0f83b32196b6",
+      "type" : "SpdxDocument"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "description" : "<ResolvedPackage: swift-mustache>",
+      "externalUrl" : "pkg:swift/swift-mustache",
+      "name" : "swift-mustache",
+      "software_internalVersion" : "unknown",
+      "software_primaryPurpose" : "library",
+      "spdxId" : "urn:spdx:swift-mustache",
+      "summary" : "swift-package",
+      "type" : "software_Package"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "externalUrl" : "pkg:swift/swift-mustache/swift-mustache:Mustache",
+      "name" : "Mustache",
+      "software_internalVersion" : "unknown",
+      "software_primaryPurpose" : "library",
+      "spdxId" : "urn:spdx:swift-mustache:Mustache",
+      "summary" : "swift-product",
+      "type" : "software_Package"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "externalUrl" : "pkg:swift/swift-mustache/swift-mustache:MustacheTests",
+      "name" : "MustacheTests",
+      "software_internalVersion" : "unknown",
+      "software_primaryPurpose" : "library",
+      "spdxId" : "urn:spdx:swift-mustache:MustacheTests",
+      "summary" : "swift-product",
+      "type" : "software_Package"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "from" : "urn:spdx:swift-mustache",
+      "relationshipType" : "dependsOn",
+      "spdxId" : "urn:spdx:swift-mustache-dependsOn",
+      "to" : [
+        "urn:spdx:swift-mustache:Mustache",
+        "urn:spdx:swift-mustache:MustacheTests"
+      ],
+      "type" : "Relationship"
+    },
+    {
+      "creationInfo" : "_:creationInfo",
+      "from" : "urn:spdx:swift-mustache",
+      "relationshipType" : "hasTest",
+      "spdxId" : "urn:spdx:swift-mustache-hasTest",
+      "to" : [
+        "urn:spdx:swift-mustache:MustacheTests"
+      ],
+      "type" : "Relationship"
+    }
+  ]
+}
