@@ -50,20 +50,37 @@ extension String {
             return self
         }
         // Create new string with replaced characters
-        return .init(unsafeUninitializedCapacity: newCount) { buffer in
-            var index = 0
-            for c in self.utf8 {
-                if let replacement = Self.htmlEscapedCharacters[Int(c)] {
-                    for c in replacement {
+        if #available(macOS 11, iOS 14, tvOS 14, watchOS 7, *) {
+            return .init(unsafeUninitializedCapacity: newCount) { buffer in
+                var index = 0
+                for c in self.utf8 {
+                    if let replacement = Self.htmlEscapedCharacters[Int(c)] {
+                        for c in replacement {
+                            buffer[index] = c
+                            index += 1
+                        }
+                    } else {
                         buffer[index] = c
                         index += 1
                     }
-                } else {
-                    buffer[index] = c
-                    index += 1
+                }
+                return index
+            }
+        } else {
+            let buffer = [UInt8](unsafeUninitializedCapacity: newCount) { buffer, index in
+                for c in self.utf8 {
+                    if let replacement = Self.htmlEscapedCharacters[Int(c)] {
+                        for c in replacement {
+                            buffer[index] = c
+                            index += 1
+                        }
+                    } else {
+                        buffer[index] = c
+                        index += 1
+                    }
                 }
             }
-            return index
+            return String(decoding: buffer, as: UTF8.self)
         }
     }
 }
