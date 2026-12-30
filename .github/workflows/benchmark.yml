@@ -1,0 +1,21 @@
+name: Benchmark PR vs main
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+    - '**.swift'
+    - '**.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  benchmark:
+    uses: hummingbird-project/hummingbird-project-template/.github/workflows/benchmark.yml@update-benchmark
+    secrets:
+      app-client-id: ${{ secrets.HB_APP_ID }}
+      app-private-key: ${{ secrets.HB_APP_PRIVATE_KEY }}
